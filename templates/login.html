@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="lgr">
+  <section class="glass crd lgn" data-tilt>
+    <div class="hd2">
+      <h1 class="h1">Admin Access</h1>
+      <span class="tag"><span class="dot" aria-hidden="true"></span><span>Role: Admin</span></span>
+    </div>
+
+    <p class="p1">Login to access scan history and archived reports. Scanning remains read-only.</p>
+
+    {% if error %}
+      <p class="erm" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="frm" method="post" action="/login">
+      <div class="fld {% if error %}err{% endif %}">
+        <input class="inp swp" id="usr" name="username" type="text" placeholder=" " autocomplete="username" required />
+        <label class="lbl" for="usr">Username</label>
+      </div>
+
+      <div class="fld {% if error %}err{% endif %}">
+        <input class="inp swp" id="pwd" name="password" type="password" placeholder=" " autocomplete="current-password" required />
+        <label class="lbl" for="pwd">Password</label>
+      </div>
+
+      <button class="btn swp" type="submit" aria-label="Login as admin">
+        Login <span aria-hidden="true">↗</span>
+      </button>
+    </form>
+
+    <div class="not glass">
+      <p class="p2">
+        Demo accounts:<br>
+        <span class="mtt">admin / admin123</span><br>
+        <span class="mtt">viewer / viewer123</span>
+      </p>
+    </div>
+
+    <div class="cta">
+      <a class="tag swp" href="/" aria-label="Return to scan">Return to Scan</a>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

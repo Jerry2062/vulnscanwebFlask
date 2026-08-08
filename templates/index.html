@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="grd">
+  <section class="glass crd" data-tilt>
+    <h1 class="h1">Assess a target in seconds.</h1>
+    <p class="p1">
+      Submit an IP or hostname you own or have permission to assess. You’ll receive a readable report with risk levels and a downloadable PDF.
+    </p>
+
+    {% if error %}
+      <p class="erm" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="frm" method="post" action="/scan">
+      <div class="fld {% if error %}err{% endif %}">
+        <input class="inp swp" id="tgt" name="target" type="text" placeholder=" " autocomplete="off" required />
+        <label class="lbl" for="tgt">Target IP or hostname</label>
+      </div>
+
+      <button class="btn swp" type="submit">
+        Run Read-Only Scan <span aria-hidden="true">↗</span>
+      </button>
+    </form>
+
+    {% if role != "admin" %}
+      <div class="not glass">
+        <p class="p2">
+          You’re using the system as a regular user. You can download a PDF for your most recent scan.
+          Scan history is admin-only.
+        </p>
+      </div>
+    {% endif %}
+  </section>
+
+  <aside class="glass inf crd" data-tilt>
+    <h2 class="h2">What this checks</h2>
+
+    <ul class="lst">
+      <li class="itm">
+        <div class="icn" aria-hidden="true">⟡</div>
+        <div class="txt">
+          <p class="t1">Open ports</p>
+          <p class="t2">Detect exposed services to map your attack surface safely.</p>
+        </div>
+      </li>
+
+      <li class="itm">
+        <div class="icn" aria-hidden="true">⌁</div>
+        <div class="txt">
+          <p class="t1">Web misconfigurations</p>
+          <p class="t2">Checks missing security headers and exposed admin endpoints.</p>
+        </div>
+      </li>
+
+      <li class="itm">
+        <div class="icn" aria-hidden="true">◎</div>
+        <div class="txt">
+          <p class="t1">Risk classification</p>
+          <p class="t2">Findings grouped into Low, Medium, and High for fast decisions.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="itm">
+      <div class="icn" aria-hidden="true">⬚</div>
+      <div class="txt">
+        <p class="t1">Ethical by design</p>
+        <p class="t2">No exploitation, no auth attacks, no modification of target systems.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+{% endblock %}

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ app_name }}</title>
+
+  <!-- Variable font (Inter) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Inline critical CSS -->
+  <style data-theme="dark">
+    :root{
+      --bg:#000;
+      --c0:#00F6FF;
+      --c1:#FF00E5;
+      --g0:rgba(255,255,255,.05);
+      --g1:rgba(255,255,255,.08);
+      --g2:rgba(255,255,255,.12);
+      --tx:rgba(255,255,255,.88);
+      --tm:rgba(255,255,255,.72);
+      --td:rgba(255,255,255,.56);
+      --er:#FF3B6B;
+      --mx:1440px;
+      --navH:5rem;  /* 80px */
+      --navS:4rem;  /* 64px */
+      --shI:inset 0 0 0 1px rgba(0,246,255,.4);
+      --shO:0 0 20px rgba(0,246,255,.3);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      font-weight:400;
+      background:var(--bg);
+      color:var(--tx);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid var(--c0); outline-offset:2px; border-radius:.5rem}
+
+    /* Background bleed */
+    .bkg{
+      position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(1200px 600px at 12% 18%, rgba(0,246,255,.14), transparent 60%),
+        radial-gradient(1000px 520px at 86% 22%, rgba(255,0,229,.14), transparent 62%),
+        radial-gradient(900px 560px at 50% 88%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.03), transparent 28%),
+        #000;
+      filter:saturate(1.2);
+    }
+    .grn{
+      position:fixed; inset:-2px; z-index:-1; pointer-events:none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size:2.5rem 2.5rem;
+      opacity:.18;
+      mask-image: radial-gradient(900px 540px at 50% 20%, #000 40%, transparent 72%);
+    }
+
+    /* Layout */
+    .lbx{max-width:var(--mx); margin:0 auto; padding:0 1.5rem}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      height:var(--navH);
+      display:flex; align-items:center;
+      background:rgba(0,0,0,.55);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      transition:height .2s ease, background .2s ease;
+    }
+    .nav.shr{height:var(--navS); background:rgba(0,0,0,.72)}
+    .nwr{width:100%; display:flex; align-items:center; justify-content:space-between; gap:1rem}
+    .brd{display:flex; align-items:center; gap:1rem; min-width:0}
+    .lgo{
+      width:2.5rem; height:2.5rem; border-radius:1rem;
+      background:
+        radial-gradient(10px 10px at 25% 30%, rgba(0,246,255,.9), transparent 60%),
+        radial-gradient(12px 12px at 72% 64%, rgba(255,0,229,.8), transparent 60%),
+        rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 0 40px rgba(0,246,255,.14), 0 0 40px rgba(255,0,229,.08);
+    }
+    .ttl{
+      font-weight:600;
+      letter-spacing:.02em;
+      font-size:1rem;
+      line-height:1.5rem;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.5rem 1rem;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--tm);
+      font-size:.875rem;
+      line-height:1.5rem;
+      white-space:nowrap;
+    }
+    .dot{width:.5rem;height:.5rem;border-radius:999px;background:var(--c0);box-shadow:0 0 16px rgba(0,246,255,.45)}
+    .nln{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; justify-content:flex-end}
+
+    main{padding:2rem 0 4rem}
+
+    /* Required .glass */
+    .glass{
+      background:var(--g0);
+      backdrop-filter: blur(16px);
+      border:1px solid var(--g1);
+      border-radius:1.5rem;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 24px 80px rgba(0,0,0,.6);
+    }
+
+    /* Cards */
+    .crd{
+      padding:2rem;
+      position:relative;
+      transform: perspective(1000px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg));
+      transition: transform .12s ease;
+      will-change: transform;
+      overflow:hidden;
+    }
+    .crd:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 240px at 20% 0%, rgba(0,246,255,.10), transparent 50%),
+                  radial-gradient(520px 240px at 80% 0%, rgba(255,0,229,.08), transparent 52%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .crd > *{position:relative}
+
+    /* Disclaimer */
+    .dsc{
+      padding:1.5rem;
+      border-radius:1.5rem;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:var(--td);
+      font-size:.875rem;
+      line-height:1.5rem;
+      margin:0 0 2rem;
+      white-space:pre-wrap;
+    }
+
+    /* Energy swipe */
+    .swp{position:relative; overflow:hidden}
+    .swp:after{
+      content:"";
+      position:absolute;
+      left:-40%;
+      bottom:0;
+      height:2px;
+      width:40%;
+      background:linear-gradient(90deg, transparent, var(--c0), var(--c1), transparent);
+      filter:drop-shadow(0 0 10px rgba(0,246,255,.6));
+      opacity:0;
+    }
+    .swp:hover:after,
+    .swp:focus-visible:after{
+      opacity:1;
+      animation: energySwipe .25s ease forwards;
+    }
+    @keyframes energySwipe{
+      from{transform:translateX(0)}
+      to{transform:translateX(260%)}
+    }
+
+    /* Required .btn */
+    .btn{
+      position:relative;
+      display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      border-radius:1rem;
+      padding:1rem 1.5rem;
+      background:linear-gradient(135deg, rgba(0,246,255,.14), rgba(255,0,229,.12));
+      border:1px solid rgba(255,255,255,.10);
+      color:rgba(255,255,255,.92);
+      font-weight:600;
+      font-size:1rem;
+      line-height:1.5rem;
+      cursor:pointer;
+      box-shadow: var(--shI), var(--shO);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btn:hover{filter:saturate(1.1)}
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+    }
+
+    /* Footer */
+    .ftr{padding:2rem 0; color:var(--td); font-size:.875rem; line-height:1.5rem}
+
+    @media (max-width: 980px){
+      .nln{justify-content:flex-start}
+    }
+  </style>
+
+  <!-- Lazy-load rest -->
+  <link rel="stylesheet" href="/static/styles.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/static/styles.css"></noscript>
+</head>
+
+<body>
+  <div class="bkg" aria-hidden="true"></div>
+  <div class="grn" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="lbx nwr">
+      <div class="brd">
+        <div class="lgo" aria-hidden="true"></div>
+        <div>
+          <div class="ttl">{{ app_name }}</div>
+          <div class="tag"><span class="dot" aria-hidden="true"></span><span>Ethical Mode: Read-Only</span></div>
+        </div>
+      </div>
+
+      <nav class="nln" aria-label="Primary">
+        <a class="tag swp" href="/" aria-label="New scan">New Scan</a>
+
+        {% if role == "admin" %}
+          <a class="tag swp" href="/history" aria-label="Scan history">Scan History</a>
+          <a class="tag swp" href="/logout" aria-label="Logout">Logout</a>
+        {% else %}
+          <a class="tag swp" href="/login" aria-label="Admin login">Admin Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="lbx">
+      {% if disclaimer %}
+      <section class="dsc">{{ disclaimer }}</section>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+
+      <footer class="ftr">
+        © <span id="yr"></span> Read-Only Assessment Interface. Built for ethical security practice.
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const nav=document.getElementById('nav');
+      const yr=document.getElementById('yr');
+      yr.textContent=new Date().getFullYear();
+      let t=0;
+      window.addEventListener('scroll',()=>{
+        const y=window.scrollY||0;
+        if(Math.abs(y-t)<8) return;
+        t=y;
+        nav.classList.toggle('shr', y>24);
+      },{passive:true});
+    })();
+
+    (function(){ /* 12-line tilt */
+      const els=[...document.querySelectorAll('[data-tilt]')];
+      els.forEach(el=>{
+        el.addEventListener('mousemove',e=>{
+          const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+          el.style.setProperty('--y',`${x*10}deg`); el.style.setProperty('--x',`${-y*10}deg`);
+        });
+        el.addEventListener('mouseleave',()=>{el.style.setProperty('--x','0deg');el.style.setProperty('--y','0deg');});
+      });
+    })();
+  </script>
+</body>
+</html>

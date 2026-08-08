@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="rgr">
+  <section class="glass crd" data-tilt>
+    <div class="hdx">
+      <div>
+        <h1 class="h1">Scan Report</h1>
+        <p class="p1">
+          Target: <span class="mtt">{{ report.meta.target }}</span>
+          · Host up: <span class="mtt">{{ report.meta.host_up }}</span>
+        </p>
+      </div>
+
+      <div class="act">
+        <a class="tag swp" href="/">New Scan</a>
+        <a class="btn swp" href="/report/{{ report.meta.report_id }}.pdf" aria-label="Download PDF report">
+          Download PDF <span aria-hidden="true">↧</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="smm">
+      <div class="kpi">
+        <div class="kvl">Open Ports</div>
+        <div class="kvn">{{ report.summary.open_ports }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kvl">Findings</div>
+        <div class="kvn">{{ report.summary.findings_total }}</div>
+      </div>
+      <div class="kpi kph">
+        <div class="kvl">High</div>
+        <div class="kvn">{{ report.summary.severity_counts.get('High', 0) }}</div>
+      </div>
+      <div class="kpi kpm">
+        <div class="kvl">Medium</div>
+        <div class="kvn">{{ report.summary.severity_counts.get('Medium', 0) }}</div>
+      </div>
+      <div class="kpi kpl">
+        <div class="kvl">Low</div>
+        <div class="kvn">{{ report.summary.severity_counts.get('Low', 0) }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass crd" data-tilt>
+    <div class="hd2">
+      <h2 class="h2">Findings</h2>
+      <span class="tag"><span class="dot" aria-hidden="true"></span><span>Read-only analysis</span></span>
+    </div>
+
+    {% if report.findings|length == 0 %}
+      <div class="emp">
+        <p class="p2">No findings generated from the current rule set.</p>
+      </div>
+    {% else %}
+      <div class="fin">
+        {% for f in report.findings %}
+          <article class="fnd {{ f.severity|lower }}">
+            <div class="fx1">
+              <div class="sev {{ f.severity|lower }}">{{ f.severity }}</div>
+              <h3 class="t1">{{ f.title }}</h3>
+            </div>
+
+            <div class="fx2">
+              <div class="blk">
+                <div class="bkh">Evidence</div>
+                <div class="bkb">{{ f.evidence }}</div>
+              </div>
+              <div class="blk">
+                <div class="bkh">Recommendation</div>
+                <div class="bkb">{{ f.recommendation }}</div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="glass crd" data-tilt>
+    <div class="hd2">
+      <h2 class="h2">Detected Ports</h2>
+      <span class="tag"><span class="dot" aria-hidden="true"></span><span>Surface map</span></span>
+    </div>
+
+    <div class="tbl">
+      <table class="tbr">
+        <thead>
+          <tr>
+            <th>Port</th>
+            <th>Proto</th>
+            <th>State</th>
+            <th>Service</th>
+            <th>Product</th>
+            <th>Version</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in report.ports %}
+            <trnd class="trw">
+            <tr>
+              <td><span class="mtt">{{ p.port }}</span></td>
+              <td>{{ p.protocol }}</td>
+              <td>{{ p.state }}</td>
+              <td>{{ p.service }}</td>
+              <td>{{ p.product }}</td>
+              <td>{{ p.version }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+{% endblock %}

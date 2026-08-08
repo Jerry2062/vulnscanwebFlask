@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<section class="glass crd" data-tilt>
+  <div class="hdx">
+    <div>
+      <h1 class="h1">Scan History</h1>
+      <p class="p1">Admin-only archive of previous assessments and exported reports.</p>
+    </div>
+    <div class="act">
+      <a class="tag swp" href="/">New Scan</a>
+    </div>
+  </div>
+
+  {% if scans|length == 0 %}
+    <div class="emp">
+      <p class="p2">No scans recorded yet.</p>
+    </div>
+  {% else %}
+    <div class="tbl">
+      <table class="tbr">
+        <thead>
+          <tr>
+            <th>Date (UTC)</th>
+            <th>Target</th>
+            <th>Open</th>
+            <th>High</th>
+            <th>Med</th>
+            <th>Low</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in scans %}
+          <tr>
+            <td class="mtt">{{ s.generated_at }}</td>
+            <td class="mtt">{{ s.target }}</td>
+            <td>{{ s.open_ports }}</td>
+            <td>{{ s.high }}</td>
+            <td>{{ s.medium }}</td>
+            <td>{{ s.low }}</td>
+            <td>
+              <div class="cta">
+                <a class="tag swp" href="/report/{{ s.id }}" aria-label="View report">View</a>
+                <a class="tag swp" href="/report/{{ s.id }}.pdf" aria-label="Download report PDF">PDF</a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</section>
+
+{% endblock %}
