@@ -1,0 +1,1 @@
+The Vulnerability Assessment Web Tool for Small Organizations is a read-only security assessment system designed to help small businesses and institutions understand the security posture of their networked systems without performing any intrusive or exploitative actions.
